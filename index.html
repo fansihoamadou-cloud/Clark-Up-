@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CLARK UP — NOS ANALYSES • VOS COUPONS</title>
+<meta name="theme-color" content="#03142e">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="IMG-20261218-WA5196.jpg">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#03142e;color:#fff;padding-bottom:85px}
+header{display:flex;align-items:center;gap:12px;padding:16px;background:#02102a;position:sticky;top:0;z-index:5}
+header img{width:52px;height:52px;border-radius:14px;object-fit:cover}
+header b{font-size:22px;letter-spacing:1px}header small{display:block;color:#38bdf8;font-size:11px;margin-top:3px}
+.hero{padding:28px 18px;text-align:center;background:radial-gradient(circle at top,#075985,#03142e 65%)}
+.hero img{width:130px;height:130px;border-radius:28px;object-fit:cover;box-shadow:0 0 35px #0284c7}
+.hero h1{font-size:34px;margin:18px 0 8px}.hero p{color:#bae6fd;line-height:1.5}
+.btn{display:block;background:#0284c7;color:#fff;text-align:center;padding:15px;border-radius:14px;text-decoration:none;font-weight:bold;margin:18px;border:0;width:calc(100% - 36px);font-size:16px}
+section{display:none;padding:18px}section.active{display:block}
+h2{margin-bottom:14px}.card{background:#082f49;border:1px solid #0369a1;border-radius:18px;padding:18px;margin-bottom:14px}
+.coupon{position:relative;overflow:hidden}.blur{filter:blur(7px);user-select:none}
+.lock{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(3,20,46,.35);font-weight:bold;font-size:20px}
+.price{font-size:28px;color:#38bdf8;font-weight:bold;margin:8px 0}
+nav{position:fixed;bottom:0;left:0;right:0;background:#02102a;display:flex;border-top:1px solid #075985;z-index:5}
+nav button{flex:1;background:none;border:0;color:#bae6fd;padding:12px 2px;font-size:12px}
+nav button.on{color:#fff;font-weight:bold}
+.small{color:#bae6fd;font-size:13px;line-height:1.5}.legal{padding:18px;color:#94a3b8;font-size:12px;line-height:1.6}
+</style>
+</head>
+<body>
+<header><img src="IMG-20261218-WA5196.jpg"><div><b>CLARK UP</b><small>NOS ANALYSES • VOS COUPONS</small></div></header>
+
+<section id="accueil" class="active">
+<div class="hero"><img src="IMG-20261218-WA5196.jpg"><h1>CLARK UP AI</h1>
+<p>Analyses sportives premium en football, tennis, basketball et hockey sur glace.</p></div>
+<button class="btn" onclick="show('pronostics')">VOIR LES COUPONS DU JOUR</button>
+<div class="card"><h3>Résultats en direct</h3><p class="small">Données indisponibles pour le moment. Aucune rencontre fictive ne sera affichée.</p></div>
+<div class="card"><h3>Rencontres à venir</h3><p class="small">En attente de connexion à une source sportive officielle.</p></div>
+</section>
+
+<section id="pronostics"><h2>Pronostics Premium</h2><div id="coupons"></div>
+<button class="btn" onclick="show('abonnements')">DÉBLOQUER MES COUPONS</button>
+<button class="btn" style="background:#082f49" onclick="admin()">Accès administrateur</button></section>
+
+<section id="resultats"><h2>Résultats</h2><div class="card">Scores en direct : données indisponibles.</div>
+<div class="card">Classements : données indisponibles.</div></section>
+
+<section id="stats"><h2>Statistiques</h2><div class="card">Statistiques des équipes et joueurs : données indisponibles.</div>
+<div class="card">Confrontations directes : données indisponibles.</div></section>
+
+<section id="profil"><h2>Profil</h2><div class="card">Connexion et inscription : bientôt disponibles.</div>
+<button class="btn" id="install" style="display:none">INSTALLER L'APPLICATION</button></section>
+
+<section id="abonnements"><h2>Abonnements</h2><div id="plans"></div>
+<p class="small">Paiement par Orange Money, MTN MoMo ou Wave, confirmé sur WhatsApp.</p></section>
+
+<p class="legal">CLARK UP est une plateforme d'analyse statistique à vocation informative. Ce n'est pas un bookmaker, ne collecte aucune mise et ne garantit aucun résultat. Réservé aux 18 ans et plus. Jouez de manière responsable.</p>
+
+<nav>
+<button class="on" onclick="show('accueil',this)">Accueil</button>
+<button onclick="show('pronostics',this)">Pronostics</button>
+<button onclick="show('resultats',this)">Résultats</button>
+<button onclick="show('stats',this)">Statistiques</button>
+<button onclick="show('profil',this)">Profil</button>
+</nav>
+
+<script>
+let unlocked=localStorage.getItem('clarkup_admin')==='1';
+const types=[['SAFE','2.00 à 3.22','Risque faible'],['RISQUÉ','3.00 à 3.99','Risque moyen'],['AUDACIEUX','4.00 à 4.50','Risque élevé']];
+function render(){
+document.getElementById('coupons').innerHTML=types.map(t=>`
+<div class="card coupon"><div class="${unlocked?'':'blur'}">
+<h3>Coupon ${t[0]}</h3><p class="price">Cote ${t[1]}</p>
+<p class="small">${t[2]}<br>Aucun coupon validé pour le moment.<br>Probabilité estimée : en attente d'analyse.</p></div>
+${unlocked?'':'<div class="lock">🔒<span>Premium</span></div>'}</div>`).join('');
+}
+const plans=[['Hebdomadaire','5 900 FCFA','7 jours'],['Mensuelle','15 900 FCFA','30 jours'],['Annuelle','70 900 FCFA','360 jours']];
+document.getElementById('plans').innerHTML=plans.map(p=>`
+<div class="card"><h3>${p[0]}</h3><p class="price">${p[1]}</p><p class="small">Durée : ${p[2]}<br>Tous les avantages premium inclus.</p>
+<a class="btn" style="margin:14px 0 0;width:100%" href="https://wa.me/2250718178889?text=${encodeURIComponent('Bonjour CLARK UP, je veux l abonnement '+p[0]+' à '+p[1]+'.')}" target="_blank">PAYER SUR WHATSAPP</a></div>`).join('');
+function show(id,btn){document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+if(btn){document.querySelectorAll('nav button').forEach(b=>b.classList.remove('on'));btn.classList.add('on');}
+window.scrollTo(0,0);}
+function hash(s){let h=5381;for(let i=0;i<s.length;i++)h=((h*33)+s.charCodeAt(i))>>>0;return h;}
+function admin(){let code=prompt('Code administrateur');
+if(code&&hash(code)===2731829628){unlocked=true;localStorage.setItem('clarkup_admin','1');render();alert('Mode administrateur activé. Coupons débloqués.');}
+else if(code)alert('Code incorrect.');}
+let deferred;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;
+document.getElementById('install').style.display='block';});
+document.getElementById('install').onclick=()=>{if(deferred)deferred.prompt();};
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+render();
+</script>
+</body>
+</html>
