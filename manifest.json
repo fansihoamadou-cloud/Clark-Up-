@@ -1,0 +1,18 @@
+{
+  "name": "CLARK UP",
+  "short_name": "CLARK UP",
+  "description": "NOS ANALYSES • VOS COUPONS",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#03142e",
+  "theme_color": "#03142e",
+  "icons": [
+    {
+      "src": "IMG-20261218-WA5196.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}
